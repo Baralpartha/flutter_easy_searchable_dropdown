@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easy_searchable_dropdown/flutter_easy_searchable_dropdown.dart';
+import 'package:flutter_easy_searchable_dropdown/src/dropdown.dart';
 
 void main() => runApp(const MyApp());
 
@@ -32,11 +33,38 @@ class _DropdownDemoState extends State<DropdownDemo> {
       appBar: AppBar(title: const Text('Dropdown Search Example')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: FlutterEasySearchableDropdown<String>(
-          items: items,
-          itemLabel: (item) => item,
-          onChanged: (value) => setState(() => selected = value),
-          hintText: 'Choose an item',
+        child: Column(
+          children: [
+            const Text(
+              "Standard Dropdown",
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: Colors.black
+              ),
+            ),
+            const SizedBox(height: 10,),
+            FlutterEasyDropdown<String>(
+              items: items,
+              itemLabel: (item) => item,
+              onChanged: (value) => setState(() => selected = value),
+              hintText: 'Choose an item',
+            ),
+            const SizedBox(height: 20,),
+            const Text(
+              "Searchable Dropdown",
+              style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black
+              ),
+            ),
+            const SizedBox(height: 10,),
+            FlutterEasySearchableDropdown<String>(
+              items: items,
+              itemLabel: (item) => item,
+              onChanged: (value) => setState(() => selected = value),
+              hintText: 'Choose an item',
+            ),
+          ],
         ),
       ),
     );
