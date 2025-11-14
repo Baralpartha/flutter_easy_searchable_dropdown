@@ -1,55 +1,8 @@
-import 'package:flutter/material.dart';
+part of 'package:flutter_easy_searchable_dropdown/src/dropdown_field.dart';
 
-/// A customizable, lightweight, and easy-to-use **dropdown widget**.
-class FlutterEasyDropdown<T> extends StatefulWidget {
-  /// Creates a new [FlutterEasyDropdown].
-  const FlutterEasyDropdown({
-    super.key,
-    required this.items,
-    required this.itemLabel,
-    required this.onChanged,
-    this.selectedItem,
-    this.hintText = "Select an option",
-    this.isClearable = true,
-    this.textStyle,
-    this.dropdownIcon,
-    this.clearIcon,
-  });
-
-  /// The list of items to display in the dropdown.
-  final List<T> items;
-
-  /// Selected Item from List
-  final T? selectedItem;
-
-  /// Converts each item into a displayable string.
-  final String Function(T) itemLabel;
-
-  /// Called when an item is selected or cleared.
-  final ValueChanged<T?> onChanged;
-
-  /// Placeholder text when nothing is selected.
-  final String hintText;
-
-  /// Whether clearing the selected value is allowed.
-  final bool isClearable;
-
-  /// The text style for the input field.
-  final TextStyle? textStyle;
-
-  /// The icon displayed for opening the dropdown.
-  final Widget? dropdownIcon;
-
-  /// The icon used to clear the selection.
-  final Widget? clearIcon;
-
-  @override
-  State<FlutterEasyDropdown<T>> createState() =>
-      _FlutterEasySearchableDropdownState<T>();
-}
-
-class _FlutterEasySearchableDropdownState<T>
-    extends State<FlutterEasyDropdown<T>> {
+/// Creates a Standard Dropdown Widget that dropdown non-searchable
+class FlutterEasyDropdownState<T>
+    extends State<FlutterEasyStandardDropdown<T>> {
   final LayerLink _layerLink = LayerLink();
   OverlayEntry? _overlayEntry;
   T? _selectedItem;
@@ -133,8 +86,8 @@ class _FlutterEasySearchableDropdownState<T>
         },
         child: Container(
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.blueGrey),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.blueGrey),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: Row(

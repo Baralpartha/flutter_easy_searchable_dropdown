@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_easy_searchable_dropdown/flutter_easy_searchable_dropdown.dart';
-import 'package:flutter_easy_searchable_dropdown/src/dropdown.dart';
 
 void main() => runApp(const MyApp());
 
@@ -43,7 +42,7 @@ class _DropdownDemoState extends State<DropdownDemo> {
               ),
             ),
             const SizedBox(height: 10,),
-            FlutterEasyDropdown<String>(
+            FlutterEasyStandardDropdown<String>(
               items: items,
               itemLabel: (item) => item,
               onChanged: (value) => setState(() => selected = value),
