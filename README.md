@@ -49,6 +49,40 @@ flutter pub get
 
 ---
 
+## How to Use
+
+There are 2 types of Dropdowns
+1. Standard Dropdown
+2. Searchable Dropdown
+
+### Standard Dropdown Usage
+```flutter
+FlutterEasyStandardDropdown<String>(
+    items: items,
+    selectedItem: 'item1',
+    itemLabel: (item) => item,
+    onChanged: (value) => setState(() => selected = value),
+    hintText: 'Choose an item',
+)
+```
+
+<img width="586" height="172" src="https://github.com/user-attachments/assets/76d4b0ac-dcb1-4b10-ba07-72ee94e94a50"  alt=""/>
+
+### Searchable Dropdown Usage
+```flutter
+FlutterEasySearchableDropdown<String>(
+    items: items,
+    selectedItem: 'item1',
+    itemLabel: (item) => item,
+    onChanged: (value) => setState(() => selected = value),
+    hintText: 'Choose an item',
+)
+```
+
+<img width="586" height="172" alt="" src="https://github.com/user-attachments/assets/88a879e7-eea9-4296-a0f7-bc63483389e7" />
+
+---
+
 ## 📞 Contact & Support
 
 **Maintained by [Partha Baral](https://partha.shohozbuy.com).**
